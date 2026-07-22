@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixora — We Create Work Worth Keeping.</title>
+    <meta name="description"
+        content="Custom thumbnails, video editing, app design, event invitations, logo & branding, poster design & websites. See your design before you pay.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVhOTAwIiBzdHJva2Utd2lkdGg9IjEuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI1IiBmaWxsPSIjMGEwYTBhIi8+PHBhdGggZD0iTTcgM3YxNyIvPjxwYXRoIGQ9Ik03IDE5LjVoMyIvPjxjaXJjbGUgY3g9IjEzIiBjeT0iOSIgcj0iNiIvPjxnIHN0cm9rZS13aWR0aD0iMS40Ij48Y2lyY2xlIGN4PSIxMyIgY3k9IjkiIHI9IjIuMyIvPjxwYXRoIGQ9Ik0xMyA2Ljd2MS40Ii8+PHBhdGggZD0iTTEzIDYuN3YxLjQiIHRyYW5zZm9ybT0icm90YXRlKDYwIDEzIDkpIi8+PHBhdGggZD0iTTEzIDYuN3YxLjQiIHRyYW5zZm9ybT0icm90YXRlKDEyMCAxMyA5KSIvPjxwYXRoIGQ9Ik0xMyA2Ljd2MS40IiB0cmFuc2Zvcm09InJvdGF0ZSgxODAgMTMgOSkiLz48cGF0aCBkPSJNMTMgNi43djEuNCIgdHJhbnNmb3JtPSJyb3RhdGUoMjQwIDEzIDkpIi8+PHBhdGggZD0iTTEzIDYuN3YxLjQiIHRyYW5zZm9ybT0icm90YXRlKDMwMCAxMyA5KSIvPjwvZz48L3N2Zz4=">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- EmailJS Library -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+
+    <!-- ============ LOADER ============ -->
+    <div id="loader">
+        <div class="loader-badge">
+            <div class="loader-logo">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v17" />
+                    <path d="M7 19.5h3" />
+                    <circle cx="13" cy="9" r="6" />
+                    <g stroke-width="1.3">
+                        <circle cx="13" cy="9" r="2.3" />
+                        <path d="M13 6.7v1.4" />
+                        <path d="M13 6.7v1.4" transform="rotate(60 13 9)" />
+                        <path d="M13 6.7v1.4" transform="rotate(120 13 9)" />
+                        <path d="M13 6.7v1.4" transform="rotate(180 13 9)" />
+                        <path d="M13 6.7v1.4" transform="rotate(240 13 9)" />
+                        <path d="M13 6.7v1.4" transform="rotate(300 13 9)" />
+                    </g>
+                </svg>
+                PIXORA
+            </div>
+        </div>
+        <div class="loader-title">PIXORA</div>
+        <div class="loader-sub">Creative Studio System</div>
+        <div class="loader-status"><span class="spin">↻</span> Syncing brand assets...</div>
+        <div class="loader-bar-track">
+            <div class="loader-bar-fill" id="loaderFill"></div>
+        </div>
+        <div class="loader-meta"><span id="loaderPct">0%</span><span>Node: PX-v0.4</span></div>
+        <div class="loader-foot">
+            <span>GLOBAL CREATIVE NETWORK<br>Establishing secure socket connection...</span>
+            <span>&copy; 2026 PIXORA STUDIO. ALL RIGHTS RESERVED.</span>
+            <span style="text-align:right">WORKSPACE ID: 88-ALPHA<br><span class="status-ok">Status: Live</span></span>
+        </div>
+    </div>
+            
+            
+        
+
+    
+    <!-- ============ TERMS MODAL ============ -->
+    <div id="terms-overlay">
+        <div class="signin-card animate-slide-up" style="max-width:600px;max-height:80vh;overflow-y:auto;">
+            <button class="signin-close" id="closeTerms">&times;</button>
+            <h2>Terms &amp; Conditions</h2>
+            <div class="terms-content">
+                <h4>1. Preview Before Payment</h4>
+                <p>PIXORA operates on a preview-first model. We create a watermarked preview of your requested work
+                    before any payment is required. You review the preview and only pay after you approve it.</p>
+                <h4>2. Scope of Work</h4>
+                <p>The work delivered will match the description and references you provide. Significant changes to the
+                    original brief after a preview is created may require additional time and fees.</p>
+                <h4>3. Revisions</h4>
+                <p>Up to 2 free revisions included per project before payment. Major changes to the brief are considered
+                    a new project, not a revision.</p>
+                <h4>4. Intellectual Property</h4>
+                <p>Upon full payment, you receive full rights to the final delivered work. PIXORA retains the right to
+                    showcase completed work in its portfolio unless you explicitly request otherwise.</p>
+                <h4>5. Watermarked Previews</h4>
+                <p>Unauthorized use, reproduction, or distribution of watermarked previews is strictly prohibited.</p>
+                <h4>6. Turnaround Time</h4>
+                <p>Standard turnaround for graphics, poster layout, and thumbnails is 24-72 hours. Websites, apps, and
+                    video editing sprints may take 3-7 days.</p>
+                <h4>7. Refund Policy</h4>
+                <p>Because you review the output before payment, refunds are not applicable once files are finalized and
+                    unlocked.</p>
+                <h4>8. Content Policy</h4>
+                <p>PIXORA will not produce content that is illegal, defamatory, explicitly sexual, hateful, or violates
+                    third-party copyright.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ HEADER ============ -->
+    <header class="site">
+        <div class="nav">
+            <a href="#" class="logo">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#f5a900" stroke-width="1.9"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3v17" />
+                    <path d="M7 19.5h3" />
+                    <circle cx="13" cy="9" r="6" />
+                    <g stroke-width="1.4">
+                        <circle cx="13" cy="9" r="2.3" />
+                        <path d="M13 6.7v1.4" />
+                        <path d="M13 6.7v1.4" transform="rotate(60 13 9)" />
+                        <path d="M13 6.7v1.4" transform="rotate(120 13 9)" />
+                        <path d="M13 6.7v1.4" transform="rotate(180 13 9)" />
+                        <path d="M13 6.7v1.4" transform="rotate(240 13 9)" />
+                        <path d="M13 6.7v1.4" transform="rotate(300 13 9)" />
+                    </g>
+                </svg>
+                PIXORA
+            </a>
+            <div class="navlinks">
+                <a href="#services" class="nav-item">Services</a>
+                <a href="#how" class="nav-item">How it Works</a>
+                <a href="#gallery" class="nav-item">Work</a>
+                <a href="#faq" class="nav-item">FAQ</a>
+            </div>
+
+            <!-- Right side buttons and Dropdown user badge wrapper -->
+            <div class="nav-right" id="navRightContainer">
+                <div id="unauthHeaderGroup" style="display: flex; align-items: center; gap: 12px;">
+                    <button class="btn btn-solid open-submit-btn">Contact us</button>
+                </div>
+
+                <!-- MATCHES UPLOADED SCREENSHOT 3 (USER PROFILE BADGE) -->
+                <div id="userHeaderBadge" style="display:none; position:relative;">
+                    <button class="criteria-badge-btn" id="badgeDropdownToggle">
+                        MR
+                    </button>
+
+                    <!-- Dropdown Card -->
+                    <div class="criteria-badge-dropdown" id="badgeDropdownCard">
+                        <div class="dropdown-header">
+                            <h4 id="ddUserName">muhmmed rayyan</h4>
+                            <p id="ddUserEmail">muhmmedrayyan750@gmail.com</p>
+                        </div>
+                        <ul class="dropdown-list">
+                            <li><a href="#" class="dd-link open-submit-btn"><span class="dd-icon">📊</span>
+                                    Dashboard</a></li>
+                            <li><a href="#" class="dd-link open-submit-btn"><span class="dd-icon">＋</span> New
+                                    Project</a></li>
+                            <li><a href="#" class="dd-link dd-alert-link"><span class="dd-icon">⚙</span> Profile
+                                    Settings</a></li>
+                            <li><a href="#" class="dd-link dd-alert-link"><span class="dd-icon">⚙</span> Preferences</a>
+                            </li>
+                        </ul>
+                        <div class="dropdown-section">
+                            <span class="dropdown-sub-label">NOTIFICATIONS</span>
+                            <div class="notifications-box">
+                                <p>No new notifications.</p>
+                            </div>
+                            <a href="#" class="dd-action-link dd-alert-link">✓ Mark all read</a>
+                        </div>
+                        <div class="dropdown-footer">
+                            <a href="#" class="dd-signout-btn" id="signOutBtn">&rarr; Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+        <div class="hero-badges">
+            <span class="pill"><span class="dot"></span>Creative Studio</span>
+            <span class="pill"><span class="dot"></span>Zero-Risk Model</span>
+        </div>
+        <h1 class="hero-title">We Create Work <em>Worth</em> Keeping.</h1>
+        <p class="hero-sub">Posters, logos, thumbnails, video edits, mobile apps &amp; websites — built with precision,
+            shown before payment. You review the final draft. You pay only when you love it.</p>
+        <div class="hero-ctas">
+            <button class="btn btn-solid open-submit-btn">Contact us</button>
+            <a href="#how" class="btn btn-outline">See How It Works</a>
+        </div>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span>Poster Design</span><span>Logo &amp; Branding</span><span>Thumbnail Art</span><span>Video
+                Editing</span><span>App Design</span><span>Event Invitations</span><span>Website Design</span>
+            <span>Poster Design</span><span>Logo &amp; Branding</span><span>Thumbnail Art</span><span>Video
+                Editing</span><span>App Design</span><span>Event Invitations</span><span>Website Design</span>
+        </div>
+    </div>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services">
+        <div class="wrap">
+            <div class="sec-head animate-on-scroll">
+                <div class="eyebrow">What We Do</div>
+                <h2>Every creative need, one trusted studio.</h2>
+                <p>Pick a lane or mix disciplines — we scope it, build it, and refine it until it's yours.</p>
+            </div>
+            <div class="grid-services animate-on-scroll">
+
+                <!-- 1. Poster Design -->
+                <div class="card">
+                    <div class="card-thumb"><img src="assets/posters_graphics.png" alt="Poster Design"></div>
+                    <div class="card-body">
+                        <h3>Poster Design</h3>
+                        <p>Bold campaign posters, event layouts, high contrast graphics, and print media designed to
+                            hold attention instantly.</p>
+                        <span class="card-link">View Examples</span>
+                    </div>
+                </div>
+
+                <!-- 2. Logo & Branding -->
+                <div class="card">
+                    <div class="card-thumb"><img src="assets/logo_branding.png" alt="Logo &amp; Branding"></div>
+                    <div class="card-body">
+                        <h3>Logo &amp; Branding</h3>
+                        <p>Premium identities, vector logomarks, typography rules, business stationery cards, and
+                            cohesive visual brand kits.</p>
+                        <span class="card-link">View Examples</span>
+                    </div>
+                </div>
+
+                <!-- 3. Thumbnail Design -->
+                <div class="card">
+                    <div class="card-thumb"><img src="assets/thumbnail_design.png" alt="Thumbnail Design"></div>
+                    <div class="card-body">
+                        <h3>Thumbnail Design</h3>
+                        <p>Stellar click-driving compositions for YouTube and social media featuring custom lighting,
+                            expressive layout typography, and vibrant color gradients.</p>
+                        <span class="card-link">View Examples</span>
+                    </div>
+                </div>
+
+                <!-- 4. Video Editing -->
+                <div class="card">
+                    <div class="card-thumb"><img src="assets/video_editing.png" alt="Video Editing"></div>
+                    <div class="card-body">
+                        <h3>Video Editing</h3>
+                        <p>Expert timeline splicing, cinematic color grading, sound design overlays, speed ramps, and
+                            premium video formatting.</p>
+                        <span class="card-link">View Examples</span>
+                    </div>
+                </div>
+
+                <!-- 5. App Making  -->
+                <div class="card">
+                    <div class="card-thumb"><img src="assets/websites_ui.png" alt="App Making &amp; UI Design"></div>
+                    <div class="card-body">
+                        <h3>App Making </h3>
+                        <p>Interactive high-fidelity prototypes, user-centric wireframes, modern dark/light apps,
+                            widgets, and user controls.</p>
+                        <span class="card-link">View Examples</span>
+                    </div>
+                </div>
+
+                <!-- 6. Event Invitation Card -->
+                <div class="card">
+                    <div class="card-thumb"><img src="assets/logo_branding.png" alt="Event Invitation Cards"></div>
+                    <div class="card-body">
+                        <h3>Event Invitation Cards</h3>
+                        <p>Luxurious digital invitations, RSVP formats, greetings for premium social gathering events,
+                            corporate convocations, and private functions.</p>
+                        <span class="card-link">View Examples</span>
+                    </div>
+                </div>
+
+                <!-- 7. Website Design -->
+                <div class="card">
+                    <div class="card-thumb"><img src="assets/websites_ui.png" alt="Website Design"></div>
+                    <div class="card-body">
+                        <h3>Website Design</h3>
+                        <p>Clean responsive landing pages, corporate pages, glassmorphism dashboards, and next-gen
+                            portfolios structured to convert.</p>
+                        <span class="card-link">View Examples</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how">
+        <div class="wrap">
+            <div class="sec-head animate-on-scroll">
+                <div class="eyebrow">How It Works</div>
+                <h2>You see the work before you pay a rupee.</h2>
+                <p>No blind spending. No guessing. No disappointment.</p>
+            </div>
+
+            <div class="process-timeline animate-on-scroll">
+                <div class="process-step">
+                    <div class="step-num">01</div>
+                    <h3>Submit Brief</h3>
+                    <p>Fill in the project form with your vision — style references, colors, content, and goals. It goes
+                        straight to our inbox.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">02</div>
+                    <h3>We Design</h3>
+                    <p>Our creative team reviews your brief and crafts a high-fidelity, watermarked preview within 24-72
+                        hours.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">03</div>
+                    <h3>You Review</h3>
+                    <p>Inspect the watermarked preview. Request free revisions if needed (up to 2 included). No payment
+                        required yet.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">04</div>
+                    <h3>Approve &amp; Get</h3>
+                    <p>Love it? Pay and instantly receive clean, high-resolution source files. Full commercial rights
+                        are yours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ GALLERY / WORK ============ -->
+    <section id="gallery">
+        <div class="wrap">
+            <div class="sec-head animate-on-scroll">
+                <div class="eyebrow">Our Work</div>
+                <h2>Proof Worth Keeping.</h2>
+                <p>Browse our latest deliverables across all categories.</p>
+                <div class="gallery-filters">
+                    <button class="filter-tab active" data-filter="all">All</button>
+                    <button class="filter-tab" data-filter="poster">Posters</button>
+                    <button class="filter-tab" data-filter="logo">Logos</button>
+                    <button class="filter-tab" data-filter="thumbnails">Thumbnails</button>
+                    <button class="filter-tab" data-filter="video">Video</button>
+                    <button class="filter-tab" data-filter="apps">Apps</button>
+                    <button class="filter-tab" data-filter="invitations">Invitations</button>
+                    <button class="filter-tab" data-filter="websites">Websites</button>
+                </div>
+            </div>
+            <div class="gallery-grid animate-on-scroll" id="galleryGrid">
+                <div class="gallery-item" data-category="poster">
+                    <div class="item-thumb">
+                        <img src="assets/posters_graphics.png" alt="Creative Posters Showcase">
+                        <div class="item-overlay">
+                            <span class="cat-pill">Poster Design</span>
+                            <h4>Aurora Campaign Poster</h4>
+                            <p>Modern abstract layout with geometric elements</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="logo">
+                    <div class="item-thumb">
+                        <img src="assets/logo_branding.png" alt="Corporate Branding Geometric Layout">
+                        <div class="item-overlay">
+                            <span class="cat-pill">Logo &amp; Branding</span>
+                            <h4>Aurum Geometrics Branding</h4>
+                            <p>High-end golden geometric identity and cards</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="thumbnails">
+                    <div class="item-thumb">
+                        <img src="assets/thumbnail_design.png" alt="Creative Thumbnail Portfolio">
+                        <div class="item-overlay">
+                            <span class="cat-pill">Thumbnail</span>
+                            <h4>YouTube Thumbnail Portfolio</h4>
+                            <p>Bold, vivid click-driving thumbnails with expressive faces</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="video">
+                    <div class="item-thumb">
+                        <img src="assets/video_editing.png" alt="Video Editing Studio">
+                        <div class="item-overlay">
+                            <span class="cat-pill">Video Editing</span>
+                            <h4>Cinematic Post-Production</h4>
+                            <p>Professional color grading and timeline editing suite</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="apps">
+                    <div class="item-thumb">
+                        <img src="assets/websites_ui.png" alt="App Design">
+                        <div class="item-overlay">
+                            <span class="cat-pill">App </span>
+                            <h4>Dark Theme Dashboard</h4>
+                            <p>Futuristic admin panel with neon trackers and glassmorphism</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-item" data-category="invitations">
+                    <div class="item-thumb">
+                        <img src="assets/logo_branding.png" alt="Event Invitation Cards">
+                        <div class="item-overlay">
+                            <span class="cat-pill">Invitation</span>
+                            <h4>Premium Event Invitation Suite</h4>
+                            <p>Gold foil stamped stationery with custom insignias</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq">
+        <div class="wrap">
+            <div class="sec-head animate-on-scroll">
+                <div class="eyebrow">FAQ</div>
+                <h2>Questions answered.</h2>
+                <p>Everything you need to know before starting a project with Pixora.</p>
+            </div>
+            <div class="faq-accordion animate-on-scroll">
+                <div class="faq-item">
+                    <button class="faq-question"><span>How does the zero-risk preview model work?</span><span
+                            class="faq-toggle">&#xFF0B;</span></button>
+                    <div class="faq-answer">
+                        <p>You submit a project request, we design it, and send you a watermarked preview. If you love
+                            it, you pay and get the clean source files. If not, request free revisions or walk away with
+                            zero charges.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>What is the standard turnaround time?</span><span
+                            class="faq-toggle">&#xFF0B;</span></button>
+                    <div class="faq-answer">
+                        <p>Thumbnails, posters, and graphics: 24-48 hours. Video editing and apps: 3-7 days. Websites:
+                            5-10 days. We always confirm the timeline before starting.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>What files do I receive after approval?</span><span
+                            class="faq-toggle">&#xFF0B;</span></button>
+                    <div class="faq-answer">
+                        <p>You receive all high-resolution outputs (PNG, JPG, MP4) along with editable vector sources
+                            (PSD, AI, FIG, SVG). Full commercial rights are yours immediately upon payment.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>Can I request revisions on the preview?</span><span
+                            class="faq-toggle">&#xFF0B;</span></button>
+                    <div class="faq-answer">
+                        <p>Yes! Every project includes up to 2 free revision rounds before payment. Major brief changes
+                            are considered a new project.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question"><span>How do I submit a project request?</span><span
+                            class="faq-toggle">&#xFF0B;</span></button>
+                    <div class="faq-answer">
+                        <p>Click "Start a Project" anywhere on the site, fill in the form with your brief and
+                            guidelines, and submit. Your request goes directly to our team at designpixora5@gmail.com.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#f5a900" stroke-width="1.9"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M7 3v17" />
+                            <path d="M7 19.5h3" />
+                            <circle cx="13" cy="9" r="6" />
+                            <g stroke-width="1.4">
+                                <circle cx="13" cy="9" r="2.3" />
+                                <path d="M13 6.7v1.4" />
+                                <path d="M13 6.7v1.4" transform="rotate(60 13 9)" />
+                                <path d="M13 6.7v1.4" transform="rotate(120 13 9)" />
+                                <path d="M13 6.7v1.4" transform="rotate(180 13 9)" />
+                                <path d="M13 6.7v1.4" transform="rotate(240 13 9)" />
+                                <path d="M13 6.7v1.4" transform="rotate(300 13 9)" />
+                            </g>
+                        </svg>
+                        PIXORA
+                    </div>
+                    <p>Creating digital deliverables worth keeping. See your design before you pay. Simple, secure, zero
+                        risk.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <a href="#services">Poster Design</a>
+                    <a href="#services">Logo &amp; Branding</a>
+                    <a href="#services">Thumbnail Design</a>
+                    <a href="#services">Video Editing</a>
+                    <a href="#services">App Making &amp; UI</a>
+                    <a href="#services">Event Invitations</a>
+                    <a href="#services">Website Design</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#how">How It Works</a>
+                    <a href="#gallery">Portfolio</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#" class="open-submit-btn" style="cursor:pointer;">Start a Project</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <a href="mailto:designpixora5@gmail.com">designpixora5@gmail.com</a>
+                    <a href="mailto:help.pixorastudio@gmail.com">help.pixorastudio@gmail.com</a>
+                    <span class="status-indicator"><span class="dot active"></span> Studio Operational</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PIXORA STUDIO. ALL RIGHTS RESERVED.</p>
+                <p style="opacity:.5;">Crafted for Next-Gen Creative Networks</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
